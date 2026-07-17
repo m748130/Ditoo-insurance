@@ -34,7 +34,7 @@ public class ExtentManager {
             extent = new ExtentReports();
             extent.attachReporter(spark);
 
-            extent.setSystemInfo("Tester", "Harshith");
+            extent.setSystemInfo("Tester", "Meghana");
             extent.setSystemInfo("Framework", "Selenium + TestNG");
             extent.setSystemInfo("Language", "Java");
             extent.setSystemInfo("Application", "Ditto Insurance");

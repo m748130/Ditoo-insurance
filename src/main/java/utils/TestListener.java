@@ -1,5 +1,7 @@
 package utils;
 
+import java.io.File;
+
 import org.openqa.selenium.WebDriver;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
@@ -38,8 +40,15 @@ public class TestListener implements ITestListener {
                         result.getMethod().getMethodName() + "_PASS");
 
         try {
-            ExtentTestManager.getTest()
-                    .addScreenCaptureFromPath(screenshotPath);
+            System.out.println("Screenshot Path : " + screenshotPath);
+            System.out.println("File Exists : " + new File(screenshotPath).exists());
+
+            ExtentTestManager.getTest().pass(
+            	    "Screenshot",
+            	    com.aventstack.extentreports.MediaEntityBuilder
+            	        .createScreenCaptureFromPath(screenshotPath)
+            	        .build()
+            	);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -56,10 +65,15 @@ public class TestListener implements ITestListener {
                 ScreenshotUtil.captureScreenshot(driver, result.getMethod().getMethodName() + "_FAIL");
 
         try {
+            System.out.println("Screenshot Path : " + screenshotPath);
+            System.out.println("File Exists : " + new File(screenshotPath).exists());
+
             ExtentTestManager.getTest()
-                    .addScreenCaptureFromPath(screenshotPath);
+                    .addScreenCaptureFromPath(new File(screenshotPath).getCanonicalPath());
+
         } catch (Exception e) {
             e.printStackTrace();
+        
         }
     }
 
