@@ -26,6 +26,11 @@ public class DriverFactory {
         return driver;
     }
 
+    // ADD THIS METHOD
+    public static WebDriver getCurrentDriver() {
+        return driver;
+    }
+
     public static void quitDriver() {
 
         if (driver != null) {

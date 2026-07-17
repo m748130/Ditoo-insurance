@@ -9,7 +9,10 @@ import pages.MemberDetailsPage;
 import pages.PolicyPage;
 import pages.PremiumDetailsPage;
 import pages.PremiumResultPage;
+import org.testng.annotations.Listeners;
+import utils.TestListener;
 
+@Listeners(TestListener.class)
 public class DittoInsuranceTest extends BaseTest {
 
     @Test
